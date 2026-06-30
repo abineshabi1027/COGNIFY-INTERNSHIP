@@ -1,0 +1,13 @@
+import pandas as pd
+df = pd.read_csv('Dataset .csv')
+city_counts = df['City'].value_counts()
+top_city = city_counts.idxmax()
+top_city_count = city_counts.max()
+print(f"1. The city with the highest number of restaurants is '{top_city}' with {top_city_count} restaurants.\n")
+city_avg_ratings = df.groupby('City')['Aggregate rating'].mean().sort_values(ascending=False)
+print("2. Average rating for restaurants in each city (Showing top 10):")
+print(city_avg_ratings.head(10))
+print("\n")
+highest_rated_city = city_avg_ratings.idxmax()
+highest_rating_value = city_avg_ratings.max()
+print(f"3. The city with the highest average rating is '{highest_rated_city}' with a rating of {highest_rating_value:.2f}.")
